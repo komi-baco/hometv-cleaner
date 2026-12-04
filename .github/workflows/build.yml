@@ -22,11 +22,15 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Android SDK
-        uses: android-actions/setup-android@v3
-
       - name: SDK packages
-        run: sdkmanager --install "platforms;android-34" "build-tools;34.0.0" > /dev/null
+        run: |
+          # android-actions/setup-android@v3 сломан (пакет "tools" убран из репозитория),
+          # а на раннере SDK уже предустановлен — доставляем нужное напрямую.
+          SDKMANAGER="$(command -v sdkmanager || echo "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager")"
+          echo "sdk: $ANDROID_HOME / $SDKMANAGER"
+          yes | "$SDKMANAGER" --licenses > /dev/null 2>&1 || true
+          "$SDKMANAGER" --install "platforms;android-34" "build-tools;34.0.0" > /dev/null 2>&1 || true
+          ls "$ANDROID_HOME/platforms" || true
 
       - name: Kotlin compiler
         run: |
