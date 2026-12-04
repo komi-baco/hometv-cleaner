@@ -1,6 +1,8 @@
 package com.hometv.cleaner
 
 import android.app.Activity
+import android.content.Intent
+import android.net.Uri
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
@@ -63,6 +65,19 @@ class MainActivity : Activity() {
                 job { cleaner!!.clean(disabledNow) }
             }
             restore.setOnClickListener { job { cleaner!!.restore(disabledNow.toList()) } }
+
+            val support = findViewById(R.id.supportButton) as Button
+            if (Constants.SUPPORT_URL.isEmpty()) {
+                support.visibility = View.GONE
+            } else {
+                support.setOnClickListener {
+                    try {
+                        startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(Constants.SUPPORT_URL)))
+                    } catch (e: Throwable) {
+                        log("не удалось открыть ссылку: ${e.message}")
+                    }
+                }
+            }
 
             log("HomeTV Cleaner")
             log("Порядок: Подключиться → Отчёт → Установить Projectivy → перезагрузка ТВ → Проверить HOME → Чистить.")

@@ -88,6 +88,12 @@
             android:layout_height="wrap_content"
             android:text="Откатить всё" />
 
+        <Button
+            android:id="@+id/supportButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Угостить автора кофе" />
+
         <TextView
             android:id="@+id/logView"
             android:layout_width="match_parent"

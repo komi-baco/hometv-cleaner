@@ -1,6 +1,12 @@
 package com.hometv.cleaner
 
 object Constants {
+    /**
+     * Ссылка «угостить автора». Пустая строка — кнопка в приложении скрыта.
+     * Подставляется на этапе сборки, чтобы не тащить в код ничего лишнего.
+     */
+    const val SUPPORT_URL = "https://yoomoney.ru/to/4100119702753232"
+
     /** Projectivy Launcher (открытый GitHub-репозиторий, скачивается по желанию пользователя). */
     const val LAUNCHER_PKG = "com.spocky.projengmenu"
     const val LAUNCHER_ACT = "$LAUNCHER_PKG/com.spocky.projengmenu.ui.home.MainActivity"
