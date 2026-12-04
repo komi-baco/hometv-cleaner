@@ -5,6 +5,8 @@
 
 *Чистка Android TV / Google TV по ADB без риска вечной заставки. MIT.*
 
+*English version: [README.en.md](README.en.md)*
+
 ---
 
 ## Зачем это
