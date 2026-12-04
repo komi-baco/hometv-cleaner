@@ -56,8 +56,13 @@ jobs:
           CP="build/ktclasses:build/rclasses:$(ls tools/lib/*.jar | paste -sd:)"
           mkdir -p build/test-classes
           javac -encoding UTF-8 -nowarn -cp "$CP" -d build/test-classes test/TestRunner.java
-          node test/mock-adb-server.js 5598 &
-          sleep 1
+          node test/mock-adb-server.js 5598 > /tmp/mock.log 2>&1 &
+          ready=0
+          for i in $(seq 1 150); do
+            if timeout 1 bash -c 'exec 3<>/dev/tcp/127.0.0.1/5598' 2>/dev/null; then ready=1; break; fi
+            sleep 0.2
+          done
+          if [ "$ready" != "1" ]; then echo "mock did not start"; cat /tmp/mock.log; exit 1; fi
           java -Dfile.encoding=UTF-8 -cp "build/test-classes:$CP" \
             TestRunner 127.0.0.1 5598 "$PWD/build/cache"
 
