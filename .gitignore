@@ -1,11 +1,15 @@
 # сборка и зависимости
 build/
 dist/
-tools/
-keystore/
 *.apk
 *.keystore
 local.properties
+
+# скачанное, но не исходники: скрипты в tools/ коммитятся
+tools/lib/
+tools/kotlinc/
+tools/jdk*/
+tools/*.zip
 
 # IDE
 .idea/
