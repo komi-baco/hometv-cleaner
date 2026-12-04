@@ -1,0 +1,17 @@
+# сборка и зависимости
+build/
+dist/
+tools/
+keystore/
+*.apk
+*.keystore
+local.properties
+
+# IDE
+.idea/
+.gradle/
+*.iml
+
+# система
+.DS_Store
+Thumbs.db
